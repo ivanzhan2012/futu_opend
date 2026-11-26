@@ -28,8 +28,8 @@ RUN apt-get clean && \
 # 构建期参数
 ARG FUTU_OPEND_PORT=11111
 ARG FUTU_OPEND_TELNET_PORT=22222
-ARG FUTU_OPEND_DOWNLOAD_URL=https://softwaredownload.futunn.com/Futu_OpenD_10.5.6508_Ubuntu18.04.tar.gz
-ARG FUTU_OPEND_PKG_NAME=Futu_OpenD_10.5.6508_Ubuntu18.04
+ARG FUTU_OPEND_DOWNLOAD_URL=https://softwaredownload.futunn.com/Futu_OpenD_10.12.7208_Ubuntu18.04.tar.gz
+ARG FUTU_OPEND_PKG_NAME=Futu_OpenD_10.12.7208_Ubuntu18.04
 
 ENV FUTU_OPEND_PORT=$FUTU_OPEND_PORT
 

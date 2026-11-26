@@ -92,7 +92,11 @@ trap term_handler TERM INT
 fast_restarts=0
 while true; do
     start_ts=$(date +%s)
-    runuser -u ubuntu -- "$OPEND_DIR/FutuOpenD" -no_monitor=1 &
+    # OpenD >=10.10: 配置文件/命令行均不再支持登录凭据, 仅剩两条路:
+    #   首登: ./login_opend.sh 交互输密码并记住(telnet 22223)
+    #   重启: -login_by_remember 用记住的密码自动登录(需先跑过首登)
+    runuser -u ubuntu -- "$OPEND_DIR/FutuOpenD" -no_monitor=1 -cfg_file="$XML_FILE" \
+        -login_account="${FUTU_LOGIN_ACCOUNT}" -login_by_remember &
     opend_pid=$!
     # 注意: start.sh 顶部有 set -e, 必须用 || 接住 wait 返回的 OpenD 非零退出码,
     # 否则脚本会直接退出, 退化为容器级无限重启(会持续消耗登录机会)

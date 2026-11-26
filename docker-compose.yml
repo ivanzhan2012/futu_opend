@@ -5,8 +5,8 @@ services:
       dockerfile: Dockerfile
       args:
         FUTU_OPEND_PORT: ${FUTU_OPEND_PORT:-11111}
-        FUTU_OPEND_DOWNLOAD_URL: ${FUTU_OPEND_DOWNLOAD_URL:-https://softwaredownload.futunn.com/Futu_OpenD_10.5.6508_Ubuntu18.04.tar.gz}
-        FUTU_OPEND_PKG_NAME: ${FUTU_OPEND_PKG_NAME:-Futu_OpenD_10.5.6508_Ubuntu18.04}
+        FUTU_OPEND_DOWNLOAD_URL: ${FUTU_OPEND_DOWNLOAD_URL:-https://softwaredownload.futunn.com/Futu_OpenD_10.12.7208_Ubuntu18.04.tar.gz}
+        FUTU_OPEND_PKG_NAME: ${FUTU_OPEND_PKG_NAME:-Futu_OpenD_10.12.7208_Ubuntu18.04}
 
     image: ${IMAGE_NAME:-futu-opend}:${IMAGE_TAG:-latest}
 
