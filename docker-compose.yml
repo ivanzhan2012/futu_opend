@@ -32,6 +32,7 @@ services:
       - AUTO_HOLD_QUOTE_RIGHT=${AUTO_HOLD_QUOTE_RIGHT:-0}
       - RSA_ENCRYPT_ENABLE=${RSA_ENCRYPT_ENABLE:-false}
       - FUTU_MAX_FAST_RESTARTS=${FUTU_MAX_FAST_RESTARTS:-3}
+      - FUTU_OPEND_LOGIN_MODE=${FUTU_OPEND_LOGIN_MODE:-remember}
 
     deploy:
       resources:
