@@ -3,6 +3,9 @@ FROM python:3.11-slim
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Asia/Shanghai
 
+# apt 换腾讯云源（deb.debian.org 直连海外，实测 apt-get update 拉索引要 7 分钟）
+RUN sed -i 's|deb.debian.org|mirrors.cloud.tencent.com|g' /etc/apt/sources.list.d/debian.sources
+
 # onnxruntime 运行时依赖
 RUN apt-get update && \
     apt-get install -y --no-install-recommends libgomp1 libstdc++6 tzdata && \
