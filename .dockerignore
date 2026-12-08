@@ -1,9 +1,10 @@
 # 不进构建上下文：Dockerfile 只需要当前版本的离线包（见 FUTU_OPEND_PKG_NAME）
 # + start.sh/opend_ctl.sh/captcha_solver.py，其余全是无关大文件。
-# 旧版离线包 406MB + logs/ + .git/ 合计约 450MB，全量上下文 906MB → 每次构建白传。
+# 旧版/多余离线包 + logs/ + .git/ 合计可到 900MB+，全量上下文每次构建白传。
 
-# 旧版本离线包（当前用 10.12.7208）
-Futu_OpenD_10.5.6508_Ubuntu18.04.tar.gz
+# 所有离线包默认排除，当前钉版反选放行（FUTU_OPEND_PKG_NAME 同步改这里）
+*.tar.gz
+!Futu_OpenD_10.5.6508_Ubuntu18.04.tar.gz
 
 # 运行日志 / 仓库元数据
 logs/
