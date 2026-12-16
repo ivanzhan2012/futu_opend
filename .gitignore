@@ -25,6 +25,8 @@ __pycache__/
 *.zip
 *.rar
 
-# 环境配置
+# 环境配置（含各种备份 .env.bak-* / .env.attempt-*.bak，里面是真实账号密码 md5）
 .env
-.env.local
+.env.*
+!.env.example
+*.bak

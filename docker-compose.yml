@@ -4,9 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        FUTU_OPEND_PORT: ${FUTU_OPEND_PORT:-11111}
-        FUTU_OPEND_DOWNLOAD_URL: ${FUTU_OPEND_DOWNLOAD_URL:-https://softwaredownload.futunn.com/Futu_OpenD_10.12.7208_Ubuntu18.04.tar.gz}
-        FUTU_OPEND_PKG_NAME: ${FUTU_OPEND_PKG_NAME:-Futu_OpenD_10.12.7208_Ubuntu18.04}
+        # OpenD 版本：无值 build arg = 只在 .env/环境设了 FUTU_OPEND_VERSION 时才透传，
+        # 不设则用 Dockerfile 里的默认钉版（当前 10.12.7208），所以 .env 可以完全不配版本
+        - FUTU_OPEND_VERSION
 
     image: ${IMAGE_NAME:-futu-opend}:${IMAGE_TAG:-latest}
 
@@ -32,7 +32,9 @@ services:
       - AUTO_HOLD_QUOTE_RIGHT=${AUTO_HOLD_QUOTE_RIGHT:-0}
       - RSA_ENCRYPT_ENABLE=${RSA_ENCRYPT_ENABLE:-false}
       - FUTU_MAX_FAST_RESTARTS=${FUTU_MAX_FAST_RESTARTS:-3}
-      - FUTU_OPEND_LOGIN_MODE=${FUTU_OPEND_LOGIN_MODE:-remember}
+      # auto(默认): start.sh 按镜像内 OpenD 模板判版本——含 login_account(≤10.5/10.7)→xml 帐密自动登录，
+      # 无(≥10.10)→remember 记住密码(需首登一次)。也可显式 xml / remember 覆盖。
+      - FUTU_OPEND_LOGIN_MODE=${FUTU_OPEND_LOGIN_MODE:-auto}
 
     deploy:
       resources:

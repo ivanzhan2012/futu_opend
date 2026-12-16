@@ -1,20 +1,28 @@
-# 不进构建上下文：Dockerfile 只需要当前版本的离线包（见 FUTU_OPEND_PKG_NAME）
-# + start.sh/opend_ctl.sh/captcha_solver.py，其余全是无关大文件。
-# 旧版/多余离线包 + logs/ + .git/ 合计可到 900MB+，全量上下文每次构建白传。
+# 不进构建上下文：Dockerfile 只需要 OpenD 离线包 + start.sh/opend_ctl.sh，其余全是无关文件
+# （旧版/多余离线包 + logs/ + .git/ 合计可到 900MB+，全量上下文每次构建白传）。
 
-# 所有离线包默认排除，当前钉版反选放行（FUTU_OPEND_PKG_NAME 同步改这里）
+# OpenD 离线包：只放行官方命名 Futu_OpenD_<版本>_Ubuntu18.04.tar.gz，哪个版本都行，
+# Dockerfile 按 FUTU_OPEND_VERSION 挑对应的那个；换版本无需再来改这里
 *.tar.gz
-!Futu_OpenD_10.5.6508_Ubuntu18.04.tar.gz
+!Futu_OpenD_*_Ubuntu18.04.tar.gz
 
-# 运行日志 / 仓库元数据
+# 解压后的目录内容 / 日志 / 仓库元数据
+# 注意：.dockerignore 的匹配不看结尾 "/"，写成 Futu_OpenD_*/ 会连上面的离线包一起排除掉
+Futu_OpenD_*_Ubuntu18.04/*
 logs/
 .git/
+.github/
 
-# 与镜像构建无关的脚本和文档
+# 凭证与环境配置（镜像不需要，且不该进构建上下文）
+.env
+.env.*
+*.pem
+
+# 宿主机脚本、文档、测试（与镜像构建无关）
 *.md
 deploy_opend.sh
 generate_futu_pwd_md5.py
 login_opend.sh
 verify_opend.py
 docker-compose.yml
-.futu_private_key.pem
+tests/
