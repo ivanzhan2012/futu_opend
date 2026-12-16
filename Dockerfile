@@ -40,7 +40,8 @@ RUN mkdir -p /app/logs \
 # 本地离线包按 Futu_OpenD_<版本>_Ubuntu18.04.tar.gz 放项目根目录即可免下载（.dockerignore 已放行该模式）。
 ARG FUTU_OPEND_VERSION=10.12.7208
 
-# 拉取 OpenD：优先本地离线包，没有才按版本号拼官方地址下载（版本号格式先校验，错值立刻报错而不是下到 404）
+# 拉取 OpenD：优先本地离线包，没有才按版本号拼官方地址下载。版本号先校验格式（错值立刻报错）；
+# 下载失败时报错会列出构建上下文里可见的离线包，并指向 PKG 模板 / .dockerignore 两处命名规则的位置
 RUN --mount=type=bind,source=.,target=/build_ctx,rw=false \
     VER="${FUTU_OPEND_VERSION:-10.12.7208}" && \
     echo "$VER" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "[build] FUTU_OPEND_VERSION 非法: '${VER}'（应形如 10.12.7208）"; exit 1; } && \
@@ -50,7 +51,14 @@ RUN --mount=type=bind,source=.,target=/build_ctx,rw=false \
         cp "/build_ctx/${PKG}.tar.gz" /tmp/opend.tar.gz; \
     else \
         echo "[build] OpenD ${VER}: 本地无离线包，从远程下载 ${PKG}.tar.gz" && \
-        wget -q "https://softwaredownload.futunn.com/${PKG}.tar.gz" -O /tmp/opend.tar.gz; \
+        wget -q "https://softwaredownload.futunn.com/${PKG}.tar.gz" -O /tmp/opend.tar.gz || { \
+            echo "[build] [ERROR] 下载失败: https://softwaredownload.futunn.com/${PKG}.tar.gz"; \
+            echo "[build] [ERROR] 排查: 1) 版本号写错、该版本不存在  2) 富途改了包名命名规则(如 Ubuntu18.04 后缀变化)"; \
+            echo "[build] [ERROR] 若命名规则变了: 需同步修改 Dockerfile 的 PKG= 模板行 和 .dockerignore 的放行规则"; \
+            echo "[build] [ERROR] 构建上下文中当前可见的离线包:"; \
+            ls -1 /build_ctx/*.tar.gz 2>/dev/null || echo "[build] [ERROR]   (无 - 注意 .dockerignore 只放行 Futu_OpenD_*_Ubuntu18.04.tar.gz)"; \
+            exit 1; \
+        }; \
     fi && \
     cd /tmp && \
     tar -xzf opend.tar.gz && \
